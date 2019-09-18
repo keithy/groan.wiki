@@ -1,3 +1,5 @@
+# groan options pattern
+
 `groan` uses a pattern for processing command line options that works very well.
 Custom sub-commands can adopt a similar approach by borrowing code from examples in the codebase.
 
@@ -74,7 +76,7 @@ do
     esac
 done
 ```
-The following alternative arrangement gets the next non-option parameter.
+This alternative arrangement gets the next non-option parameter.
 ```
 GETEXEC=false
 what="env"
