@@ -1,8 +1,5 @@
-# groan options pattern
-
 `groan` uses a pattern for processing command line options that works very well.
-You are encouraged to use a similar approach in your own sub-commands, particularly since
-`groan` provides working code examples.
+Custom sub-commands can adopt a similar approach by borrowing code from examples in the codebase.
 
 ### The general pattern
 
@@ -37,7 +34,7 @@ do
       --theme=*)
             THEME=${arg##--theme=}
       ;;
-      -*)
+      --*)
           args+=($arg)
       ;;
       *)
@@ -57,8 +54,8 @@ Note how the first unprocessed argument is used as the sub-command name.
 ### Additional elements
 
 If an option wants the value of the next parameter, this is the pattern we use.
-In the case statement the option sets the `GETEXEC` variable to true. On the following iteration
-the `if $GETEXEC` collects the next parameter. This arrangement gets the next parameter whatever it is.
+In the `case` statement the option sets the `GETEXEC` variable to true. On the following iteration
+the `if $GETEXEC` collects the next parameter whatever it is.
 ```
 GETEXEC=false
 what="env"
@@ -77,7 +74,7 @@ do
     esac
 done
 ```
-The following arrangement gets the next non-option parameter
+The following alternative arrangement gets the next non-option parameter.
 ```
 GETEXEC=false
 what="env"
@@ -87,7 +84,7 @@ do
     --eval | -e)
         GETEXEC=true
     ;;
-    --*)
+    --*)  
     ;;
     *)
       if $GETEXEC; then
@@ -102,5 +99,6 @@ done
 
 ### Miscellaneous
 
-For case-insensitive matching bash provides the following
+For case-insensitive matching of options the following command is available in `bash`. 
+This affects `case`, `==` and `~=`.
 `shopt -s nocasematch`
